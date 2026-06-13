@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحیح بخاری - سرچ انجن</title>
+    <style>
+        body { font-family: 'Noto Nastaliq Urdu', Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+      .splash { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0d4b2a, #1a5c2e); color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 1000; text-align: center; padding: 20px; box-sizing: border-box; }
+      .splash h1 { font-size: 2.2em; margin-bottom: 15px; }
+      .splash.bismillah { font-size: 1.8em; margin-bottom: 20px; color: #d4af37; }
+      .splash.durood { font-size: 1.1em; margin-bottom: 25px; line-height: 1.8; background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; }
+      .splash button { background: #d4af37; color: #0d4b2a; border: none; padding: 15px 40px; font-size: 1.3em; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+      .main { display: none; padding: 20px; max-width: 900px; margin: auto; }
+      .header { text-align: center; background: #0d4b2a; color: white; padding: 20px; border-radius: 10px; margin-bottom: 20px; position: relative; }
+      .header.bismillah-top { font-size: 1.5em; color: #d4af37; margin-bottom: 10px; }
+      .header.ilham { position: absolute; left: 15px; top: 15px; font-size: 0.8em; color: #d4af37; opacity: 0.8; }
+      .header.credit { font-size: 0.9em; color: #d4af37; margin-top: 10px; }
+      .nav-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+      .tab-btn { background: #fff; color: #0d4b2a; border: 2px solid #0d4b2a; padding: 10px 20px; font-size: 1em; border-radius: 8px; cursor: pointer; font-weight: bold; }
+      .tab-btn.active { background: #0d4b2a; color: white; }
+      .search-box { width: 100%; padding: 15px; font-size: 1.1em; border: 2px solid #0d4b2a; border-radius: 8px; margin-bottom: 20px; box-sizing: border-box; }
+      .search-btn { background: #0d4b2a; color: white; border: none; padding: 12px 25px; font-size: 1.1em; border-radius: 8px; cursor: pointer; margin-bottom: 20px; }
+      .hadees,.content-box { background: white; padding: 20px; margin-bottom: 15px; border-radius: 10px; border-right: 5px solid #d4af37; box-shadow: 0 2px 5px rgba(0,0,0,0.1); position: relative; }
+      .hadees-title,.box-title { font-weight: bold; color: #0d4b2a; font-size: 1.3em; margin-bottom: 10px; }
+      .arabic { font-size: 1.4em; color: #333; margin: 10px 0; line-height: 2; }
+      .translation { margin: 10px 0; line-height: 1.9; }
+      .hadees-info { color: #666; font-size: 0.9em; margin-top: 10px; border-top: 1px dashed #ccc; padding-top: 10px; }
+      .speak-btn { background: #d4af37; color: #0d4b2a; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; font-size: 0.9em; margin-top: 10px; }
+      .section-title { background: #0d4b2a; color: white; padding: 12px; border-radius: 8px; margin: 25px 0 15px 0; font-size: 1.4em; text-align: center; }
+      .step { margin: 15px 0; padding: 12px; background: #f9f9f9; border-right: 3px solid #0d4b2a; border-radius: 5px; }
+      .step-number { font-weight: bold; color: #d4af37; font-size: 1.1em; }
+      .tab-content { display: none; }
+      .tab-content.active { display: block; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="splash" id="splashScreen">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1>صحیح بخاری سرچ انجن</h1>
+        <div class="durood">
+            برائے مہربانی داخل ہونے سے پہلے<br>
+            10 مرتبہ درود شریف پڑھ لیں<br>
+            اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ
+        </div>
+        <button onclick="enterSite()">داخل ہوں</button>
+    </div>
+    <div class="main" id="mainContent">
+        <div class="header">
+            <div class="ilham">الہام</div>
+            <div class="bismillah-top">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <h1>صحیح بخاری سرچ انجن</h1>
+            <p>عنوان یا لفظ سے حدیث تلاش کریں</p>
+            <div class="credit">Developed by Harmain Elahi | Review by Zobia Bint-e-Imran</div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('hadees')">احادیث</button>
+            <button class="tab-btn" onclick="showTab('namaz')">نماز</button>
+            <button class="tab-btn" onclick="showTab('roza')">روزہ</button>
+            <button class="tab-btn" onclick="showTab('zakat')">زکوٰۃ</button>
+            <button class="tab-btn" onclick="showTab('hajj')">حج</button>
+        </div>
+
+        <!-- HADEES TAB -->
+        <div id="hadees" class="tab-content active">
+            <input type="text" id="searchBox" class="search-box" placeholder="مثلاً: نماز، صبر، والدین...">
+            <button class="search-btn" onclick="searchHadees()">تلاش کریں</button>
+            <div id="hadeesList">
+                <div class="hadees" data-text="اعمال کا دارومدار نیتوں پر ہے۔ صحیح بخاری حدیث نمبر 1">
+                    <div class="hadees-title">1. نیت کا بیان</div>
+                    <div class="arabic">إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ</div>
+                    <div class="translation">اعمال کا دارومدار نیتوں پر ہے۔</div>
+                    <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 1 | راوی: حضرت عمر بن خطاب رضی اللہ عنہ</div>
+                    <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+                </div>
+                <div class="hadees" data-text="سب سے افضل عمل وقت پر نماز پڑھنا ہے۔ صحیح بخاری حدیث نمبر 527">
+                    <div class="hadees-title">2. بہترین عمل</div>
+                    <div class="arabic">أَفْضَلُ الأَعْمَالِ الصَّلاَةُ لِوَقْتِهَا</div>
+                    <div class="translation">سب سے افضل عمل وقت پر نماز پڑھنا ہے۔</div>
+                    <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 527 | راوی: حضرت عبداللہ بن مسعود رضی اللہ عنہ</div>
+                    <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+                </div>
+                <div class="hadees" data-text="جو رمضان کے روزے ایمان اور ثواب کی نیت سے رکھے اس کے پچھلے گناہ معاف ہو جاتے ہیں۔ صحیح بخاری حدیث نمبر 38">
+                    <div class="hadees-title">3. رمضان کے روزے</div>
+                    <div class="arabic">مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ</div>
+                    <div class="translation">جو رمضان کے روزے ایمان اور ثواب کی نیت سے رکھے اس کے پچھلے گناہ معاف ہو جاتے ہیں۔</div>
+                    <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 38 | راوی: حضرت ابو ہریرہ رضی اللہ عنہ</div>
+                    <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+                </div>
+                <div class="hadees" data-text="اسلام کی بنیاد 5 چیزوں پر ہے: کلمہ، نماز، روزہ، زکوٰۃ، حج۔ صحیح بخاری حدیث نمبر 8">
+                    <div class="hadees-title">4. اسلام کی بنیاد</div>
+                    <div class="arabic">بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ</div>
+                    <div class="translation">اسلام کی بنیاد 5 چیزوں پر ہے: کلمہ، نماز، روزہ، زکوٰۃ، حج۔</div>
+                    <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 8 | راوی: حضرت عبداللہ بن عمر رضی اللہ عنہما</div>
+                    <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAMAZ TAB -->
+        <div id="namaz" class="tab-content">
+            <div class="section-title">نماز کا طریقہ</div>
+            <div class="content-box">
+                <div class="box-title">نماز کی شرائط</div>
+                <div class="step"><span class="step-number">1.</span> طہارت: وضو یا غسل</div>
+                <div class="step"><span class="step-number">2.</span> جسم، کپڑے اور جگہ کا پاک ہونا</div>
+                <div class="step"><span class="step-number">3.</span> ستر ڈھکنا: مرد ناف سے گھٹنے تک، عورت پورا جسم سوائے چہرہ ہتھیلیاں</div>
+                <div class="step"><span class="step-number">4.</span> وقت داخل ہونا</div>
+                <div class="step"><span class="step-number">5.</span> قبلہ رخ ہونا</div>
+                <div class="step"><span class="step-number">6.</span> نیت کرنا</div>
+            </div>
+            <div class="content-box">
+                <div class="box-title">نماز پڑھنے کا طریقہ</div>
+                <div class="step"><span class="step-number">1.</span> تکبیر تحریمہ: اللہ اکبر کہہ کر ہاتھ باندھ لیں</div>
+                <div class="step"><span class="step-number">2.</span> ثناء، تعوذ، تسمیہ، سورہ فاتحہ + کوئی سورت پڑھیں</div>
+                <div class="step"><span class="step-number">3.</span> رکوع: اللہ اکبر کہہ کر جھکیں، سبحان ربی العظیم 3 بار</div>
+                <div class="step"><span class="step-number">4.</span> قومہ: سمع اللہ لمن حمدہ کہہ کر کھڑے ہوں</div>
+                <div class="step"><span class="step-number">5.</span> سجدہ: اللہ اکبر کہہ کر سجدہ کریں، سبحان ربی الاعلیٰ 3 بار</div>
+                <div class="step"><span class="step-number">6.</span> جلسہ: بیٹھیں، پھر دوسرا سجدہ کریں</div>
+                <div class="step"><span class="step-number">7.</span> دوسری رکعت اسی طرح پڑھیں، پھر تشہد میں بیٹھیں</div>
+                <div class="step"><span class="step-number">8.</span> سلام: السلام علیکم ورحمۃ اللہ کہہ کر دائیں بائیں سلام پھیریں</div>
+            </div>
+            <div class="hadees" data-text="نماز دین کا ستون ہے۔ سنن بیہقی">
+                <div class="hadees-title">نماز کے بارے میں حدیث</div>
+                <div class="arabic">الصَّلاَةُ عِمَادُ الدِّينِ</div>
+                <div class="translation">نماز دین کا ستون ہے۔</div>
+                <div class="hadees-info">حوالہ: سنن بیہقی</div>
+                <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+            </div>
+        </div>
+
+        <!-- ROZA TAB -->
+        <div id="roza" class="tab-content">
+            <div class="section-title">روزے کا طریقہ</div>
+            <div class="content-box">
+                <div class="box-title">روزے کی شرائط</div>
+                <div class="step"><span class="step-number">1.</span> نیت: فجر سے پہلے روزے کی نیت کرنا</div>
+                <div class="step"><span class="step-number">2.</span> سحری: فجر سے پہلے کھانا پینا سنت ہے</div>
+                <div class="step"><span class="step-number">3.</span> فجر سے مغرب تک کھانے پینے اور جماع سے رکنا</div>
+                <div class="step"><span class="step-number">4.</span> افطار: مغرب کے بعد کھجور یا پانی سے روزہ کھولنا</div>
+            </div>
+            <div class="content-box">
+                <div class="box-title">روزہ توڑنے والی چیزیں</div>
+                <div class="step"><span class="step-number">1.</span> جان بوجھ کر کھانا پینا</div>
+                <div class="step"><span class="step-number">2.</span> جماع کرنا</div>
+                <div class="step"><span class="step-number">3.</span> قصداً قے کرنا</div>
+                <div class="step"><span class="step-number">4.</span> حیض و نفاس آنا</div>
+            </div>
+            <div class="hadees" data-text="روزہ میرے لیے ہے اور میں ہی اس کا بدلہ دوں گا۔ صحیح بخاری حدیث نمبر 1904">
+                <div class="hadees-title">روزے کی فضیلت</div>
+                <div class="arabic">الصَّوْمُ لِي وَأَنَا أَجْزِي بِهِ</div>
+                <div class="translation">اللہ فرماتا ہے: روزہ میرے لیے ہے اور میں ہی اس کا بدلہ دوں گا۔</div>
+                <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 1904 | راوی: حضرت ابو ہریرہ رضی اللہ عنہ</div>
+                <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+            </div>
+        </div>
+
+        <!-- ZAKAT TAB -->
+        <div id="zakat" class="tab-content">
+            <div class="section-title">زکوٰۃ کا طریقہ</div>
+            <div class="content-box">
+                <div class="box-title">زکوٰۃ فرض ہونے کی شرائط</div>
+                <div class="step"><span class="step-number">1.</span> مسلمان ہونا</div>
+                <div class="step"><span class="step-number">2.</span> بالغ اور عاقل ہونا</div>
+                <div class="step"><span class="step-number">3.</span> نصاب کا مالک ہونا: 87.48 گرام سونا یا 612.36 گرام چاندی یا اس کی قیمت</div>
+                <div class="step"><span class="step-number">4.</span> سال گزر جانا</div>
+                <div class="step"><span class="step-number">5.</span> قرض سے زائد ہونا</div>
+            </div>
+            <div class="content-box">
+                <div class="box-title">زکوٰۃ کی شرح</div>
+                <div class="step"><span class="step-number">1.</span> سونا، چاندی، نقد: 2.5% یعنی 40واں حصہ</div>
+                <div class="step"><span class="step-number">2.</span> تجارتی مال: 2.5%</div>
+                <div class="step"><span class="step-number">3.</span> زرعی پیداوار: بارش سے 10%، نہری پانی سے 5%</div>
+                <div class="step"><span class="step-number">4.</span> مویشی: تفصیل کے مطابق</div>
+            </div>
+            <div class="hadees" data-text="اسلام کی بنیاد 5 چیزوں پر ہے جن میں زکوٰۃ بھی ہے۔ صحیح بخاری حدیث نمبر 8">
+                <div class="hadees-title">زکوٰۃ کے بارے میں حدیث</div>
+                <div class="arabic">بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ:... وَإِيتَاءِ الزَّكَاةِ</div>
+                <div class="translation">اسلام کی بنیاد 5 چیزوں پر ہے جن میں زکوٰۃ ادا کرنا بھی ہے۔</div>
+                <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 8 | راوی: حضرت عبداللہ بن عمر رضی اللہ عنہما</div>
+                <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+            </div>
+        </div>
+
+        <!-- HAJJ TAB -->
+        <div id="hajj" class="tab-content">
+            <div class="section-title">حج کا طریقہ</div>
+            <div class="content-box">
+                <div class="box-title">حج فرض ہونے کی شرائط</div>
+                <div class="step"><span class="step-number">1.</span> مسلمان ہونا</div>
+                <div class="step"><span class="step-number">2.</span> بالغ اور عاقل ہونا</div>
+                <div class="step"><span class="step-number">3.</span> آزاد ہونا</div>
+                <div class="step"><span class="step-number">4.</span> استطاعت: مالی اور جسمانی طاقت</div>
+                <div class="step"><span class="step-number">5.</span> راستہ پرامن ہونا</div>
+            </div>
+            <div class="content-box">
+                <div class="box-title">حج کے ارکان</div>
+                <div class="step"><span class="step-number">1.</span> احرام: میقات سے نیت کر کے احرام باندھنا</div>
+                <div class="step"><span class="step-number">2.</span> وقوف عرفہ: 9 ذوالحجہ کو عرفات میں ٹھہرنا</div>
+                <div class="step"><span class="step-number">3.</span> طواف زیارت: 10 ذوالحجہ کے بعد بیت اللہ کا طواف</div>
+                <div class="step"><span class="step-number">4.</span> سعی: صفا مروہ کے درمیان 7 چکر</div>
+                <div class="step"><span class="step-number">5.</span> حلق/قصر: سر منڈوانا یا بال کتروانا</div>
+            </div>
+            <div class="content-box">
+                <div class="box-title">حج کے واجبات</div>
+                <div class="step"><span class="step-number">1.</span> مزدلفہ میں رات گزارنا</div>
+                <div class="step"><span class="step-number">2.</span> رمی جمار: شیطان کو کنکریاں مارنا</div>
+                <div class="step"><span class="step-number">3.</span> قربانی کرنا</div>
+                <div class="step"><span class="step-number">4.</span> طواف وداع: واپسی سے پہلے آخری طواف</div>
+            </div>
+            <div class="hadees" data-text="جس نے اللہ کے لیے حج کیا اور فحش گوئی نہ کی وہ گناہوں سے ایسے پاک ہو جاتا ہے جیسے آج پیدا ہوا ہو۔ صحیح بخاری حدیث نمبر 1521">
+                <div class="hadees-title">حج کی فضیلت</div>
+                <div class="arabic">مَنْ حَجَّ لِلَّهِ فَلَمْ يَرْفُثْ وَلَمْ يَفْسُقْ رَجَعَ كَيَوْمِ وَلَدَتْهُ أُمُّهُ</div>
+                <div class="translation">جس نے اللہ کے لیے حج کیا اور فحش گوئی نہ کی وہ گناہوں سے ایسے پاک ہو جاتا ہے جیسے آج پیدا ہوا ہو۔</div>
+                <div class="hadees-info">حوالہ: صحیح بخاری، حدیث نمبر 1521 | راوی: حضرت ابو ہریرہ رضی اللہ عنہ</div>
+                <button class="speak-btn" onclick="speakHadees(this)">🔊 سنیں</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        function enterSite() {
+            document.getElementById('splashScreen').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            var msg = new SpeechSynthesisUtterance('السلام علیکم! صحیح بخاری سرچ انجن میں خوش آمدید');
+            msg.lang = 'ur-PK';
+            msg.rate = 0.8;
+            window.speechSynthesis.speak(msg);
+        }
+        function speakHadees(btn) {
+            var hadeesDiv = btn.closest('.hadees');
+            var textToSpeak = hadeesDiv.getAttribute('data-text');
+            window.speechSynthesis.cancel();
+            var msg = new SpeechSynthesisUtterance(textToSpeak);
+            msg.lang = 'ur-PK';
+            msg.rate = 0.8;
+            window.speechSynthesis.speak(msg);
+        }
+        function searchHadees() {
+            var input = document.getElementById('searchBox').value.toLowerCase();
+            var hadees = document.getElementsByClassName('hadees');
+            for (var i = 0; i < hadees.length; i++) {
+                var text = hadees[i].innerText.toLowerCase();
+                if (text.indexOf(input) > -1) {
+                    hadees[i].style.display = 'block';
+                } else {
+                    hadees[i].style.display = 'none';
+                }
+            }
+        }
+        document.getElementById('searchBox').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                searchHadees();
+            }
+        });
+        function showTab(tabName) {
+            var tabs = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
+            }
+            var btns = document.getElementsByClassName('tab-btn');
+            for (var i = 0; i < btns.length; i++) {
+                btns[i].classList.remove('active');
+            }
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+              </html>
